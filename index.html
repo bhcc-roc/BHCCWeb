@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BHCC Rochester — Bosnia &amp; Herzegovina Culture Center</title>
-  <meta name="description" content="Bosnia &amp; Herzegovina Culture Center of Rochester (BHCC) — 312 Fisher Rd, Rochester, NY 14624. Juma'ah prayers, Mekteb weekend school, Ramazan Iftar schedule, and community events." />
+  <meta name="description" content="Bosnia &amp; Herzegovina Culture Center of Rochester (BHCC) — 312 Fisher Rd, Rochester, NY 14624. Daily Vaktija, Juma'ah prayers, Mekteb weekend school, Ramazan Iftar schedule, and community events." />
 
   <!-- Open Graph / Facebook Link Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bhccroc.org/" />
   <meta property="og:title" content="BHCC Rochester — Bosnia &amp; Herzegovina Culture Center" />
-  <meta property="og:description" content="Spiritual and cultural home for the Bosniak community in Rochester, NY. Prayer info, Mekteb, Ramazan Iftar sign-ups, and community updates." />
+  <meta property="og:description" content="Spiritual and cultural home for the Bosniak community in Rochester, NY. Daily Vaktija, Juma'ah, Mekteb, Ramazan Iftar sign-ups, and community updates." />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -98,6 +98,7 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-ivory/80">
+        <a id="nav-vaktija-link" href="#vaktija" class="hidden hover:text-gold-light transition" data-i18n="navVaktija">Vaktija</a>
         <a href="#programs" class="hover:text-gold-light transition" data-i18n="navPrograms">Prayers &amp; Mekteb</a>
         <a id="nav-events-link" href="#events" class="hidden hover:text-gold-light transition" data-i18n="navEvents">Events</a>
         <a href="#about" class="hover:text-gold-light transition" data-i18n="navAbout">About Us</a>
@@ -119,7 +120,7 @@
   <main class="flex-1">
 
     <!-- Hero Section -->
-    <section class="relative py-14 sm:py-20 px-4 sm:px-6">
+    <section class="relative py-12 sm:py-16 px-4 sm:px-6">
       <div class="max-w-4xl mx-auto text-center">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emeraldCard/90 border border-gold/30 text-[11px] font-bold uppercase tracking-widest text-gold-light mb-5">
           <span>Rochester, New York</span>
@@ -140,10 +141,25 @@
             <span id="hero-cta-text">Ramazan 2027 Iftar Sign-Up</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </a>
-          <a href="#contact" class="px-6 py-3 rounded-xl bg-emeraldCard hover:bg-emeraldElevated border border-gold/30 text-sm font-bold text-ivory transition">
-            <span data-i18n="heroCtaVisit">Visit &amp; Contact Us</span>
+          <a href="#support" class="px-6 py-3 rounded-xl bg-emeraldCard hover:bg-emeraldElevated border border-gold/30 text-sm font-bold text-ivory transition">
+            <span data-i18n="heroCtaDonate">Membership &amp; Donations</span>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- Live Daily Vaktija Bar (Powered by Vaktija tab in Google Sheets) -->
+    <section id="vaktija" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pb-8">
+      <div class="bg-emeraldCard/90 gold-border-glow rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-gold/15">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-gold-light" data-i18n="vaktijaTitle">Rochester Vaktija</span>
+            <span id="vaktija-date-label" class="text-xs font-semibold text-ivory/80"></span>
+            <span id="vaktija-hijri-badge" class="hidden px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/30 text-[11px] font-bold text-gold-light"></span>
+          </div>
+          <div id="vaktija-special-badge" class="hidden px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-xs font-bold text-sky-200"></div>
+        </div>
+        <div id="vaktija-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
       </div>
     </section>
 
@@ -208,7 +224,7 @@
         </div>
 
         <!-- Card 3: Ramazan & Iftars -->
-        <div class="bg-emeraldCard/90 gold-border-glow rounded-2xl p-6 flex flex-col justify-between">
+        <div id="card-ramazan" class="bg-emeraldCard/90 gold-border-glow rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-sky-300 mb-4">
               <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
@@ -279,11 +295,11 @@
       </div>
     </section>
 
-    <!-- Support / Donations Section -->
+    <!-- Support / Donations Section (Dynamic from Donation_Links tab) -->
     <section id="support" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-gold/15">
       <div class="bg-emeraldCard/90 gold-border-glow rounded-3xl p-6 sm:p-10">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="max-w-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6">
             <span class="text-xs font-bold uppercase tracking-widest text-gold-light" data-i18n="donateKicker">Support BHCC</span>
             <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory mt-1" data-i18n="donateTitle">
               Membership &amp; Tax-Deductible Donations
@@ -292,28 +308,28 @@
               Your annual membership dues, sadaqah, and facility contributions sustain daily operations, Mekteb education, and community programs. All contributions are tax-deductible under 501(c)(3).
             </p>
             <p id="cfg-ein" class="text-xs text-ivory/50 mt-2 font-semibold"></p>
+
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div id="box-zelle" class="hidden bg-emeraldDeep/80 border border-gold/25 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-[10px] uppercase tracking-wider text-gold-light font-bold">Zelle</div>
+                  <div id="cfg-zelle-val" class="text-xs font-bold text-ivory truncate"></div>
+                </div>
+                <button onclick="copyZelle()" class="px-3 py-1.5 rounded-lg bg-emeraldElevated hover:bg-gold hover:text-emeraldDeep text-gold-light text-[11px] font-bold transition shrink-0">
+                  Copy
+                </button>
+              </div>
+
+              <div class="bg-emeraldDeep/80 border border-ivory/15 rounded-xl p-3.5 text-xs">
+                <div class="text-[10px] uppercase tracking-wider text-ivory/55 font-bold" data-i18n="mailCheckLabel">Check / By Mail</div>
+                <div class="text-ivory/90 font-semibold mt-0.5">BHCC of Rochester</div>
+                <div class="text-ivory/65">312 Fisher Rd, Rochester, NY 14624</div>
+              </div>
+            </div>
           </div>
 
-          <div class="flex flex-col gap-3 min-w-[260px]">
-            <a id="btn-donate-online" href="#" target="_blank" rel="noopener" class="hidden px-5 py-3 rounded-xl bg-gold hover:bg-gold-light text-emeraldDeep text-xs font-extrabold text-center transition shadow-lg shadow-gold/15">
-              <span data-i18n="donateOnlineBtn">Donate Online</span>
-            </a>
-
-            <div id="box-zelle" class="hidden bg-emeraldDeep/80 border border-gold/25 rounded-xl p-3.5 flex items-center justify-between gap-3">
-              <div class="min-w-0">
-                <div class="text-[10px] uppercase tracking-wider text-gold-light font-bold">Zelle</div>
-                <div id="cfg-zelle-val" class="text-xs font-bold text-ivory truncate"></div>
-              </div>
-              <button onclick="copyZelle()" class="px-3 py-1.5 rounded-lg bg-emeraldElevated hover:bg-gold hover:text-emeraldDeep text-gold-light text-[11px] font-bold transition shrink-0">
-                Copy
-              </button>
-            </div>
-
-            <div class="bg-emeraldDeep/80 border border-ivory/15 rounded-xl p-3.5 text-xs">
-              <div class="text-[10px] uppercase tracking-wider text-ivory/55 font-bold" data-i18n="mailCheckLabel">Check / By Mail</div>
-              <div class="text-ivory/90 font-semibold mt-0.5">BHCC of Rochester</div>
-              <div class="text-ivory/65">312 Fisher Rd, Rochester, NY 14624</div>
-            </div>
+          <div class="lg:col-span-6 flex flex-col gap-3">
+            <div id="donation-links-container" class="flex flex-col gap-2.5"></div>
           </div>
         </div>
       </div>
@@ -388,14 +404,11 @@
   </footer>
 
   <script>
-    // =========================================================================
-    // 1. PASTE YOUR "BHCC Website Manager" APPS SCRIPT /exec URL HERE
-    // =========================================================================
     const CMS_API_URL = "https://script.google.com/macros/s/AKfycbyelQzK5gRYrg1D_C-8ZJofUR6sN3-YQ9Hvt430hDs51Vq8M22v363iHs0e8edS_opv/exec";
 
-    // Instant fallback defaults (shown immediately while Google Sheets syncs in background)
     const DEFAULT_SETTINGS = {
       announcement_show: true,
+      ramazan_mode: true,
       announcement_text_en: "Ramazan 2027 Iftar Sign-Ups are now live!",
       announcement_text_bs: "Prijave za Ramazanske Iftare 2027 su otvorene!",
       announcement_link_label_en: "Reserve a slot →",
@@ -418,12 +431,13 @@
 
     const i18n = {
       en: {
-        navPrograms: "Prayers & Mekteb", navEvents: "Events", navAbout: "About Us",
+        navVaktija: "Vaktija", navPrograms: "Prayers & Mekteb", navEvents: "Events", navAbout: "About Us",
         navSupport: "Donate", navContact: "Contact", navIftar: "Iftar Calendar",
         heroBadge: "Est. 2004 • 501(c)(3)",
         heroTitle: "Bosnia & Herzegovina Culture Center of Rochester",
         heroSubtitle: "A welcoming spiritual, educational, and cultural home for Bosniak families and friends across the Greater Rochester area.",
-        heroCtaVisit: "Visit & Contact Us",
+        heroCtaDonate: "Membership & Donations",
+        vaktijaTitle: "Rochester Vaktija", nextLabel: "Next",
         cardPrayerTitle: "Juma'ah & Prayers",
         cardPrayerDesc: "Weekly Juma'ah prayers, Eid gatherings, and nightly Teravih during Ramazan at our masjid on Fisher Road.",
         jumaahLabel: "Juma'ah", dailyLabel: "Location",
@@ -449,12 +463,13 @@
         boardEmailLabel: "Board Email", emailUsBtn: "Email the Board",
       },
       bs: {
-        navPrograms: "Namazi i Mekteb", navEvents: "Događaji", navAbout: "O Nama",
+        navVaktija: "Vaktija", navPrograms: "Namazi i Mekteb", navEvents: "Događaji", navAbout: "O Nama",
         navSupport: "Donacije", navContact: "Kontakt", navIftar: "Kalendar Iftara",
         heroBadge: "Osnovano 2004 • 501(c)(3)",
         heroTitle: "Bosanskohercegovački Kulturni Centar Rochester",
         heroSubtitle: "Duhovni, obrazovni i kulturni dom bošnjačke zajednice i prijatelja na širem području Rochestera.",
-        heroCtaVisit: "Lokacija i Kontakt",
+        heroCtaDonate: "Članarina i Donacije",
+        vaktijaTitle: "Vaktija Rochester", nextLabel: "Sljedeći",
         cardPrayerTitle: "Džuma i Namazi",
         cardPrayerDesc: "Sedmična džuma-namaz, bajramska okupljanja i teravih-namaz tokom Ramazana u našoj džamiji na Fisher Roadu.",
         jumaahLabel: "Džuma-namaz", dailyLabel: "Lokacija",
@@ -477,7 +492,7 @@
         donateOnlineBtn: "Doniraj Online", mailCheckLabel: "Čekom / Poštom",
         contactKicker: "Posjetite Nas", contactTitle: "Kontaktirajte BHCC",
         addressLabel: "Adresa", directionsLink: "Upute na Google Maps →",
-        boardEmailLabel: "Email the board", emailUsBtn: "Pišite Odboru",
+        boardEmailLabel: "Email Odbora", emailUsBtn: "Pišite Odboru",
       },
     };
 
@@ -486,7 +501,7 @@
     const DAYS_BS = ["Ned", "Pon", "Uto", "Sri", "Čet", "Pet", "Sub"];
 
     let currentLang = "en";
-    let liveState = { settings: { ...DEFAULT_SETTINGS }, events: [] };
+    let liveState = { settings: { ...DEFAULT_SETTINGS }, events: [], donations: [], vaktijaToday: null };
 
     function escapeHtml(str) {
       return String(str || "")
@@ -507,6 +522,129 @@
       const dt = new Date(y, m - 1, d);
       const dow = currentLang === "bs" ? DAYS_BS[dt.getDay()] : DAYS_EN[dt.getDay()];
       return `${dow}, ${MONTHS[dt.getMonth()]} ${dt.getDate()}, ${y}`;
+    }
+
+    function timeToMinutes(tStr) {
+      const m = String(tStr || "").trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+      if (!m) return null;
+      let h = parseInt(m[1], 10);
+      const min = parseInt(m[2], 10);
+      const ap = m[3].toUpperCase();
+      if (ap === "PM" && h !== 12) h += 12;
+      if (ap === "AM" && h === 12) h = 0;
+      return h * 60 + min;
+    }
+
+    function renderVaktija() {
+      const v = liveState.vaktijaToday;
+      const sec = document.getElementById("vaktija");
+      const navLink = document.getElementById("nav-vaktija-link");
+      if (!v || !v.fajr) {
+        sec.classList.add("hidden");
+        navLink.classList.add("hidden");
+        return;
+      }
+
+      sec.classList.remove("hidden");
+      navLink.classList.remove("hidden");
+      document.getElementById("vaktija-date-label").textContent = formatEventDate(v.date);
+
+      const hijriEl = document.getElementById("vaktija-hijri-badge");
+      if (v.hijri) {
+        hijriEl.textContent = v.hijri;
+        hijriEl.classList.remove("hidden");
+      } else {
+        hijriEl.classList.add("hidden");
+      }
+
+      const specEl = document.getElementById("vaktija-special-badge");
+      const specText = currentLang === "bs" ? (v.specialBs || v.specialEn) : (v.specialEn || v.specialBs);
+      if (specText) {
+        specEl.innerHTML = `&#9733; ${escapeHtml(specText)}`;
+        specEl.classList.remove("hidden");
+      } else {
+        specEl.classList.add("hidden");
+      }
+
+      const prayers = [
+        { key: "fajr", bs: "Zora", en: "Fajr", time: v.fajr },
+        { key: "sunrise", bs: "Izlazak", en: "Sunrise", time: v.sunrise },
+        { key: "dhuhr", bs: "Podne", en: "Dhuhr", time: v.dhuhr },
+        { key: "asr", bs: "Ikindija", en: "Asr", time: v.asr },
+        { key: "maghrib", bs: "Akšam", en: "Maghrib", time: v.maghrib },
+        { key: "isha", bs: "Jacija", en: "Isha", time: v.isha },
+      ];
+
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      let nextKey = null;
+      for (const p of prayers) {
+        const mins = timeToMinutes(p.time);
+        if (mins !== null && mins > nowMins) {
+          nextKey = p.key;
+          break;
+        }
+      }
+
+      const nextBadge = i18n[currentLang].nextLabel;
+      document.getElementById("vaktija-grid").innerHTML = prayers.map((p) => {
+        const isNext = p.key === nextKey;
+        const label = currentLang === "bs" ? `${p.bs} / ${p.en}` : `${p.en} / ${p.bs}`;
+        return `
+          <div class="rounded-xl px-3 py-2.5 border transition ${
+            isNext
+              ? "bg-gold/15 border-gold shadow-md shadow-gold/10"
+              : "bg-emeraldDeep/75 border-ivory/10"
+          }">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] uppercase tracking-wider font-bold ${isNext ? "text-gold-light" : "text-ivory/60"}">${label}</span>
+              ${isNext ? `<span class="px-1.5 py-0.5 rounded bg-gold text-emeraldDeep text-[9px] font-extrabold uppercase">${nextBadge}</span>` : ""}
+            </div>
+            <div class="text-base sm:text-lg font-extrabold mt-0.5 ${isNext ? "text-gold-light" : "text-ivory"}">${escapeHtml(p.time || "—")}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderDonations(s) {
+      const container = document.getElementById("donation-links-container");
+      let links = Array.isArray(liveState.donations) && liveState.donations.length ? liveState.donations : [];
+
+      if (!links.length && s.donate_online_url) {
+        links = [{
+          labelEn: i18n.en.donateOnlineBtn,
+          labelBs: i18n.bs.donateOnlineBtn,
+          noteEn: "",
+          noteBs: "",
+          url: s.donate_online_url,
+          style: "primary",
+        }];
+      }
+
+      if (!links.length) {
+        container.innerHTML = "";
+        return;
+      }
+
+      container.innerHTML = links.map((item) => {
+        const label = currentLang === "bs" ? item.labelBs : item.labelEn;
+        const note = currentLang === "bs" ? item.noteBs : item.noteEn;
+        const isPrimary = item.style === "primary";
+        return `
+          <a href="${safeUrl(item.url)}" target="_blank" rel="noopener"
+            class="w-full px-5 py-3.5 rounded-xl flex items-center justify-between gap-3 transition ${
+              isPrimary
+                ? "bg-gold hover:bg-gold-light text-emeraldDeep shadow-lg shadow-gold/15"
+                : "bg-emeraldDeep/85 hover:bg-emeraldElevated border border-gold/30 text-ivory"
+            }">
+            <div class="text-left">
+              <div class="text-sm font-extrabold leading-tight">${escapeHtml(label)}</div>
+              ${note ? `<div class="text-[11px] mt-0.5 ${isPrimary ? "text-emeraldDeep/80 font-medium" : "text-ivory/65"}">${escapeHtml(note)}</div>` : ""}
+            </div>
+            <svg class="w-4 h-4 shrink-0 ${isPrimary ? "text-emeraldDeep" : "text-gold-light"}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </a>`;
+      }).join("");
     }
 
     function renderSite() {
@@ -534,6 +672,11 @@
         bar.classList.add("hidden");
       }
 
+      // Ramazan mode toggle
+      const isRamazan = s.ramazan_mode !== false;
+      document.getElementById("hero-iftar-btn").classList.toggle("hidden", !isRamazan);
+      document.getElementById("nav-iftar-btn").classList.toggle("hidden", !isRamazan);
+
       // Hero CTA & Iftar buttons
       document.getElementById("hero-cta-text").textContent =
         currentLang === "bs" ? s.hero_cta_bs : s.hero_cta_en;
@@ -560,15 +703,6 @@
 
       document.getElementById("cfg-ein").textContent = s.ein_text;
 
-      // Optional buttons (auto-show when populated in Google Sheets, hide when blank)
-      const dBtn = document.getElementById("btn-donate-online");
-      if (s.donate_online_url) {
-        dBtn.href = safeUrl(s.donate_online_url);
-        dBtn.classList.remove("hidden");
-      } else {
-        dBtn.classList.add("hidden");
-      }
-
       const zBox = document.getElementById("box-zelle");
       if (s.zelle_info) {
         document.getElementById("cfg-zelle-val").textContent = s.zelle_info;
@@ -585,7 +719,10 @@
         fbBtn.classList.add("hidden");
       }
 
-      // Upcoming Events section
+      renderVaktija();
+      renderDonations(s);
+
+      // Upcoming Events section (with optional Link button)
       const eventsSec = document.getElementById("events");
       const navEvLink = document.getElementById("nav-events-link");
       const eventsGrid = document.getElementById("events-grid");
@@ -597,6 +734,16 @@
         eventsGrid.innerHTML = events.map((ev) => {
           const title = currentLang === "bs" ? ev.titleBs : ev.titleEn;
           const details = currentLang === "bs" ? ev.detailsBs : ev.detailsEn;
+          const btnLabel = currentLang === "bs" ? ev.linkLabelBs : ev.linkLabelEn;
+          const btnHtml = ev.linkUrl
+            ? `<div class="mt-4 pt-3 border-t border-gold/15">
+                 <a href="${safeUrl(ev.linkUrl)}" target="_blank" rel="noopener"
+                   class="inline-flex items-center gap-1.5 text-xs font-extrabold text-gold-light hover:text-ivory transition">
+                   <span>${escapeHtml(btnLabel)}</span>
+                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                 </a>
+               </div>`
+            : "";
           return `
             <div class="bg-emeraldCard/90 gold-border-glow rounded-2xl p-5 flex flex-col justify-between">
               <div>
@@ -607,6 +754,7 @@
                 <h3 class="font-display text-2xl font-bold text-ivory leading-snug">${escapeHtml(title)}</h3>
                 ${details ? `<p class="text-xs sm:text-sm text-ivory/75 mt-2 leading-relaxed">${escapeHtml(details)}</p>` : ""}
               </div>
+              ${btnHtml}
             </div>`;
         }).join("");
       } else {
@@ -624,9 +772,11 @@
           liveState = {
             settings: { ...DEFAULT_SETTINGS, ...(data.settings || {}) },
             events: Array.isArray(data.events) ? data.events : [],
+            donations: Array.isArray(data.donations) ? data.donations : [],
+            vaktijaToday: data.vaktijaToday || null,
           };
           try {
-            localStorage.setItem("bhcc_cms_cache_v1", JSON.stringify(liveState));
+            localStorage.setItem("bhcc_cms_cache_v2", JSON.stringify(liveState));
           } catch (e) {}
           renderSite();
         }
@@ -650,14 +800,14 @@
       setTimeout(() => toast.classList.add("hidden"), 3000);
     }
 
-    // Boot: render instant cache first, then hydrate live from Google Sheets
     (function init() {
       try {
-        const cached = JSON.parse(localStorage.getItem("bhcc_cms_cache_v1") || "null");
+        const cached = JSON.parse(localStorage.getItem("bhcc_cms_cache_v2") || "null");
         if (cached && cached.settings) liveState = cached;
       } catch (e) {}
       renderSite();
       syncFromGoogleSheets();
+      setInterval(renderVaktija, 60000);
     })();
   </script>
 </body>
