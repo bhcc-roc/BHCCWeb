@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHCC Rochester — Bosnia &amp; Herzegovina Culture Center</title>
+  <meta name="description" content="Bosnia &amp; Herzegovina Culture Center of Rochester (BHCC) — 312 Fisher Rd, Rochester, NY 14624. Juma'ah prayers, Mekteb weekend school, Ramazan Iftar schedule, and community events." />
+
+  <!-- Open Graph / Facebook Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bhccroc.org/" />
+  <meta property="og:title" content="BHCC Rochester — Bosnia &amp; Herzegovina Culture Center" />
+  <meta property="og:description" content="Spiritual and cultural home for the Bosniak community in Rochester, NY. Prayer info, Mekteb, Ramazan Iftar sign-ups, and community updates." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#061412',
+            emeraldCard: '#0a1f1c',
+            emeraldElevated: '#0f2b26',
+            gold: {
+              DEFAULT: '#d4af37',
+              light: '#f3d27a',
+              muted: '#a68728',
+            },
+            ivory: '#f8f6f0',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Amiri"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root { color-scheme: dark; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #061412;
+      color: #f8f6f0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .islamic-pattern {
+      background-color: #061412;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M40 0L51.7 28.3L80 40L51.7 51.7L40 80L28.3 51.7L0 40L28.3 28.3Z'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3Cpath d='M0 0L28.3 28.3M80 0L51.7 28.3M80 80L51.7 51.7M0 80L28.3 51.7'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f3d27a 0%, #d4af37 55%, #b89128 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-border-glow {
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(243, 210, 122, 0.08);
+    }
+  </style>
+</head>
+<body class="islamic-pattern min-h-screen flex flex-col antialiased selection:bg-gold/30 selection:text-ivory">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-emeraldElevated border border-gold/50 text-xs font-semibold text-ivory shadow-xl"></div>
+
+  <!-- Top Announcement Banner (Live from Site_Info tab) -->
+  <div id="announcement-bar" class="hidden bg-gradient-to-r from-gold/20 via-gold/30 to-gold/20 border-b border-gold/35">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-center gap-2 text-xs text-center">
+      <span id="announcement-text" class="text-ivory font-medium"></span>
+      <a id="announcement-link" href="#" class="font-extrabold text-gold-light underline underline-offset-2 hover:text-ivory transition"></a>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-emeraldDeep/90 backdrop-blur-md border-b border-gold/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold/25 to-emeraldElevated border border-gold/40 flex items-center justify-center shrink-0 group-hover:border-gold transition">
+          <svg class="w-6 h-6 text-gold-light" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-display text-xl sm:text-2xl font-bold leading-none gold-gradient-text">BHCC Rochester</div>
+          <div class="text-[11px] text-ivory/60 mt-0.5 hidden sm:block">Bosnia &amp; Herzegovina Culture Center</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-ivory/80">
+        <a href="#programs" class="hover:text-gold-light transition" data-i18n="navPrograms">Prayers &amp; Mekteb</a>
+        <a id="nav-events-link" href="#events" class="hidden hover:text-gold-light transition" data-i18n="navEvents">Events</a>
+        <a href="#about" class="hover:text-gold-light transition" data-i18n="navAbout">About Us</a>
+        <a href="#support" class="hover:text-gold-light transition" data-i18n="navSupport">Donate</a>
+        <a href="#contact" class="hover:text-gold-light transition" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleLanguage()" class="px-3 py-2 rounded-xl bg-emeraldCard hover:bg-emeraldElevated border border-gold/25 text-xs font-semibold text-ivory/90 transition" title="Switch Language">
+          <span id="lang-label">BS / EN</span>
+        </button>
+        <a id="nav-iftar-btn" href="https://iftar.bhccroc.org" class="px-3.5 py-2 rounded-xl bg-gold hover:bg-gold-light text-emeraldDeep text-xs font-extrabold transition shadow-md shadow-gold/15">
+          <span data-i18n="navIftar">Iftar Calendar</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- Hero Section -->
+    <section class="relative py-14 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emeraldCard/90 border border-gold/30 text-[11px] font-bold uppercase tracking-widest text-gold-light mb-5">
+          <span>Rochester, New York</span>
+          <span class="text-ivory/30">&bull;</span>
+          <span data-i18n="heroBadge">Est. 2004 &bull; 501(c)(3)</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl font-bold leading-tight gold-gradient-text" data-i18n="heroTitle">
+          Bosnia &amp; Herzegovina Culture Center of Rochester
+        </h1>
+
+        <p class="mt-4 text-sm sm:text-base text-ivory/75 max-w-2xl mx-auto leading-relaxed" data-i18n="heroSubtitle">
+          A welcoming spiritual, educational, and cultural home for Bosniak families and friends across the Greater Rochester area.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a id="hero-iftar-btn" href="https://iftar.bhccroc.org" class="px-6 py-3 rounded-xl bg-gold hover:bg-gold-light text-emeraldDeep text-sm font-extrabold transition shadow-lg shadow-gold/20 flex items-center gap-2">
+            <span id="hero-cta-text">Ramazan 2027 Iftar Sign-Up</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
+          <a href="#contact" class="px-6 py-3 rounded-xl bg-emeraldCard hover:bg-emeraldElevated border border-gold/30 text-sm font-bold text-ivory transition">
+            <span data-i18n="heroCtaVisit">Visit &amp; Contact Us</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Info Cards -->
+    <section id="programs" class="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- Card 1: Juma'ah & Prayers -->
+        <div class="bg-emeraldCard/90 gold-border-glow rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/35 flex items-center justify-center text-gold-light mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h2 class="font-display text-2xl font-bold text-gold-light" data-i18n="cardPrayerTitle">Juma'ah &amp; Prayers</h2>
+            <p class="text-xs sm:text-sm text-ivory/75 mt-2 leading-relaxed" data-i18n="cardPrayerDesc">
+              Weekly Juma'ah prayers, Eid gatherings, and nightly Teravih during Ramazan at our masjid on Fisher Road.
+            </p>
+            <div class="mt-4 space-y-2 text-xs">
+              <div class="flex items-center justify-between bg-emeraldDeep/75 px-3 py-2 rounded-xl border border-gold/20">
+                <span class="text-ivory/65 font-semibold" data-i18n="jumaahLabel">Juma'ah</span>
+                <span id="cfg-jumaah-time" class="text-gold-light font-extrabold"></span>
+              </div>
+              <div class="flex items-center justify-between bg-emeraldDeep/75 px-3 py-2 rounded-xl border border-ivory/10">
+                <span class="text-ivory/65 font-semibold" data-i18n="dailyLabel">Location</span>
+                <span class="text-ivory font-semibold">312 Fisher Rd</span>
+              </div>
+            </div>
+          </div>
+          <p id="cfg-prayer-note" class="mt-4 pt-3 border-t border-gold/15 text-[11px] text-ivory/55"></p>
+        </div>
+
+        <!-- Card 2: BHCC Mekteb -->
+        <div class="bg-emeraldCard/90 gold-border-glow rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-emerald-300 mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <h2 class="font-display text-2xl font-bold text-gold-light" data-i18n="cardMektebTitle">BHCC Mekteb</h2>
+            <p class="text-xs sm:text-sm text-ivory/75 mt-2 leading-relaxed" data-i18n="cardMektebDesc">
+              Weekend Islamic education, Qur'an reading, and Bosnian heritage classes for children and youth in our community.
+            </p>
+            <div class="mt-4 space-y-2 text-xs">
+              <div class="flex items-center justify-between bg-emeraldDeep/75 px-3 py-2 rounded-xl border border-emerald-400/20">
+                <span class="text-ivory/65 font-semibold" data-i18n="scheduleLabel">Classes</span>
+                <span id="cfg-mekteb-schedule" class="text-emerald-300 font-extrabold"></span>
+              </div>
+              <div class="flex items-center justify-between bg-emeraldDeep/75 px-3 py-2 rounded-xl border border-ivory/10">
+                <span class="text-ivory/65 font-semibold">Email</span>
+                <a id="cfg-mekteb-email" href="#" class="text-gold-light font-semibold hover:underline truncate"></a>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 pt-3 border-t border-gold/15 text-[11px] text-ivory/55" data-i18n="cardMektebNote">
+            Reach out for registration dates, class levels, and volunteer info.
+          </p>
+        </div>
+
+        <!-- Card 3: Ramazan & Iftars -->
+        <div class="bg-emeraldCard/90 gold-border-glow rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-sky-300 mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+              </svg>
+            </div>
+            <h2 class="font-display text-2xl font-bold text-gold-light" data-i18n="cardRamazanTitle">Ramazan &amp; Iftars</h2>
+            <p class="text-xs sm:text-sm text-ivory/75 mt-2 leading-relaxed" data-i18n="cardRamazanDesc">
+              View live open weekend Iftar slots, Rochester Akšam &amp; Jacija times, and special community events for Ramazan 2027.
+            </p>
+          </div>
+          <div class="mt-6">
+            <a id="card-iftar-btn" href="https://iftar.bhccroc.org" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-emeraldDeep text-xs font-extrabold transition shadow-md shadow-gold/10">
+              <span data-i18n="cardRamazanBtn">Open Live Iftar Calendar</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Dynamic Upcoming Events & Announcements (Live from Upcoming_Events tab) -->
+    <section id="events" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-gold/15">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-300" data-i18n="eventsKicker">Community Updates</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory mt-1" data-i18n="eventsTitle">Upcoming Events &amp; Announcements</h2>
+        </div>
+      </div>
+      <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-gold/15">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-light" data-i18n="aboutKicker">Our Community</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory" data-i18n="aboutTitle">
+            Rooted in Faith, Heritage &amp; Community Since 2004
+          </h2>
+          <p class="text-sm text-ivory/75 leading-relaxed" data-i18n="aboutP1">
+            Bosniak families began settling in Rochester in the 1990s from every region of Bosnia and Herzegovina. In June 2004, our community formally founded the Bosnia &amp; Herzegovina Culture Center (BHCC) to preserve our faith, language, and traditions for future generations.
+          </p>
+          <p class="text-sm text-ivory/75 leading-relaxed" data-i18n="aboutP2">
+            In 2011, through the generosity of our members, BHCC purchased its own permanent complex at 312 Fisher Road—housing our prayer hall, community gathering space, classrooms, and offices. BHCC is a registered 501(c)(3) nonprofit and an active member of the Islamic Community of Bosniaks in North America (IZBSA).
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+          <div class="bg-emeraldCard/90 gold-border-glow rounded-2xl p-5 text-center">
+            <div class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">2004</div>
+            <div class="text-xs text-ivory/65 mt-1 font-semibold" data-i18n="statFounded">Džemat Founded</div>
+          </div>
+          <div class="bg-emeraldCard/90 gold-border-glow rounded-2xl p-5 text-center">
+            <div class="font-display text-3xl sm:text-4xl font-bold gold-gradient-text">2011</div>
+            <div class="text-xs text-ivory/65 mt-1 font-semibold" data-i18n="statFacility">Fisher Rd Complex</div>
+          </div>
+          <div class="bg-emeraldCard/90 gold-border-glow rounded-2xl p-5 text-center">
+            <div class="font-display text-3xl sm:text-4xl font-bold text-emerald-300">501(c)(3)</div>
+            <div class="text-xs text-ivory/65 mt-1 font-semibold" data-i18n="statNonprofit">Tax-Exempt Charity</div>
+          </div>
+          <div class="bg-emeraldCard/90 gold-border-glow rounded-2xl p-5 text-center">
+            <div class="font-display text-3xl sm:text-4xl font-bold text-sky-300">IZBSA</div>
+            <div class="text-xs text-ivory/65 mt-1 font-semibold" data-i18n="statIzb">Member Community</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support / Donations Section -->
+    <section id="support" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-gold/15">
+      <div class="bg-emeraldCard/90 gold-border-glow rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-light" data-i18n="donateKicker">Support BHCC</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory mt-1" data-i18n="donateTitle">
+              Membership &amp; Tax-Deductible Donations
+            </h2>
+            <p class="text-sm text-ivory/75 mt-2.5 leading-relaxed" data-i18n="donateDesc">
+              Your annual membership dues, sadaqah, and facility contributions sustain daily operations, Mekteb education, and community programs. All contributions are tax-deductible under 501(c)(3).
+            </p>
+            <p id="cfg-ein" class="text-xs text-ivory/50 mt-2 font-semibold"></p>
+          </div>
+
+          <div class="flex flex-col gap-3 min-w-[260px]">
+            <a id="btn-donate-online" href="#" target="_blank" rel="noopener" class="hidden px-5 py-3 rounded-xl bg-gold hover:bg-gold-light text-emeraldDeep text-xs font-extrabold text-center transition shadow-lg shadow-gold/15">
+              <span data-i18n="donateOnlineBtn">Donate Online</span>
+            </a>
+
+            <div id="box-zelle" class="hidden bg-emeraldDeep/80 border border-gold/25 rounded-xl p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[10px] uppercase tracking-wider text-gold-light font-bold">Zelle</div>
+                <div id="cfg-zelle-val" class="text-xs font-bold text-ivory truncate"></div>
+              </div>
+              <button onclick="copyZelle()" class="px-3 py-1.5 rounded-lg bg-emeraldElevated hover:bg-gold hover:text-emeraldDeep text-gold-light text-[11px] font-bold transition shrink-0">
+                Copy
+              </button>
+            </div>
+
+            <div class="bg-emeraldDeep/80 border border-ivory/15 rounded-xl p-3.5 text-xs">
+              <div class="text-[10px] uppercase tracking-wider text-ivory/55 font-bold" data-i18n="mailCheckLabel">Check / By Mail</div>
+              <div class="text-ivory/90 font-semibold mt-0.5">BHCC of Rochester</div>
+              <div class="text-ivory/65">312 Fisher Rd, Rochester, NY 14624</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Contact Section -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-gold/15">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-5 bg-emeraldCard/90 gold-border-glow rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-light" data-i18n="contactKicker">Visit &amp; Connect</span>
+            <h2 class="font-display text-3xl font-bold text-ivory mt-1" data-i18n="contactTitle">Contact BHCC</h2>
+
+            <div class="mt-5 space-y-3.5 text-sm">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-emeraldDeep border border-gold/25 flex items-center justify-center text-gold-light shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </div>
+                <div>
+                  <div class="text-xs text-ivory/55 font-semibold uppercase tracking-wider" data-i18n="addressLabel">Address</div>
+                  <div class="font-bold text-ivory">312 Fisher Rd, Rochester, NY 14624</div>
+                  <a href="https://maps.google.com/?q=312+Fisher+Rd,+Rochester,+NY+14624" target="_blank" rel="noopener" class="text-xs text-gold-light hover:underline" data-i18n="directionsLink">Get Directions on Google Maps &rarr;</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-emeraldDeep border border-gold/25 flex items-center justify-center text-gold-light shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </div>
+                <div>
+                  <div class="text-xs text-ivory/55 font-semibold uppercase tracking-wider" data-i18n="boardEmailLabel">Board Email</div>
+                  <a id="cfg-board-email" href="#" class="font-bold text-ivory hover:text-gold-light transition"></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-gold/15 flex flex-wrap gap-2.5">
+            <a id="btn-facebook" href="#" target="_blank" rel="noopener" class="hidden flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emeraldElevated hover:bg-emeraldDeep border border-gold/30 text-xs font-bold text-gold-light transition">
+              <span>Facebook Page</span>
+            </a>
+            <a id="btn-contact-email" href="#" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-emeraldDeep text-xs font-extrabold transition">
+              <span data-i18n="emailUsBtn">Email the Board</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-emeraldCard/90 gold-border-glow rounded-2xl overflow-hidden min-h-[300px]">
+          <iframe
+            title="BHCC Rochester Map — 312 Fisher Rd"
+            src="https://www.google.com/maps?q=312+Fisher+Rd,+Rochester,+NY+14624&output=embed"
+            class="w-full h-full min-h-[300px] border-0 opacity-90"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-gold/15 bg-emeraldDeep/80 py-6 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory/55">
+      <div>&copy; <span id="footer-year"></span> Bosnia &amp; Herzegovina Culture Center of Rochester NY Inc. &bull; 501(c)(3) Nonprofit</div>
+      <div class="flex items-center gap-4">
+        <a id="footer-iftar-link" href="https://iftar.bhccroc.org" class="hover:text-gold-light transition">Iftar Calendar</a>
+        <a href="#support" class="hover:text-gold-light transition">Donate</a>
+        <a href="#contact" class="hover:text-gold-light transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. PASTE YOUR "BHCC Website Manager" APPS SCRIPT /exec URL HERE
+    // =========================================================================
+    const CMS_API_URL = "https://script.google.com/macros/s/AKfycbyelQzK5gRYrg1D_C-8ZJofUR6sN3-YQ9Hvt430hDs51Vq8M22v363iHs0e8edS_opv/exec";
+
+    // Instant fallback defaults (shown immediately while Google Sheets syncs in background)
+    const DEFAULT_SETTINGS = {
+      announcement_show: true,
+      announcement_text_en: "Ramazan 2027 Iftar Sign-Ups are now live!",
+      announcement_text_bs: "Prijave za Ramazanske Iftare 2027 su otvorene!",
+      announcement_link_label_en: "Reserve a slot →",
+      announcement_link_label_bs: "Rezervišite termin →",
+      announcement_link_url: "https://iftar.bhccroc.org",
+      iftar_calendar_url: "https://iftar.bhccroc.org",
+      hero_cta_en: "Ramazan 2027 Iftar Sign-Up",
+      hero_cta_bs: "Prijava za Ramazanski Iftar 2027",
+      jumaah_time: "1:00 PM (Khutbah)",
+      prayer_note_en: "Times adjust with Daylight Saving Time — check our Facebook page for seasonal updates.",
+      prayer_note_bs: "Vrijeme džume se mijenja sa pomjeranjem sata — pratite našu Facebook stranicu za obavijesti.",
+      mekteb_schedule: "Sun Mornings",
+      mekteb_email: "info@bhccmekteb.org",
+      board_email: "board@bhccroc.org",
+      ein_text: "501(c)(3) Tax-Exempt",
+      donate_online_url: "",
+      zelle_info: "",
+      facebook_url: "",
+    };
+
+    const i18n = {
+      en: {
+        navPrograms: "Prayers & Mekteb", navEvents: "Events", navAbout: "About Us",
+        navSupport: "Donate", navContact: "Contact", navIftar: "Iftar Calendar",
+        heroBadge: "Est. 2004 • 501(c)(3)",
+        heroTitle: "Bosnia & Herzegovina Culture Center of Rochester",
+        heroSubtitle: "A welcoming spiritual, educational, and cultural home for Bosniak families and friends across the Greater Rochester area.",
+        heroCtaVisit: "Visit & Contact Us",
+        cardPrayerTitle: "Juma'ah & Prayers",
+        cardPrayerDesc: "Weekly Juma'ah prayers, Eid gatherings, and nightly Teravih during Ramazan at our masjid on Fisher Road.",
+        jumaahLabel: "Juma'ah", dailyLabel: "Location",
+        cardMektebTitle: "BHCC Mekteb",
+        cardMektebDesc: "Weekend Islamic education, Qur'an reading, and Bosnian heritage classes for children and youth in our community.",
+        scheduleLabel: "Classes",
+        cardMektebNote: "Reach out for registration dates, class levels, and volunteer info.",
+        cardRamazanTitle: "Ramazan & Iftars",
+        cardRamazanDesc: "View live open weekend Iftar slots, Rochester Akšam & Jacija times, and special community events for Ramazan 2027.",
+        cardRamazanBtn: "Open Live Iftar Calendar",
+        eventsKicker: "Community Updates", eventsTitle: "Upcoming Events & Announcements",
+        aboutKicker: "Our Community",
+        aboutTitle: "Rooted in Faith, Heritage & Community Since 2004",
+        aboutP1: "Bosniak families began settling in Rochester in the 1990s from every region of Bosnia and Herzegovina. In June 2004, our community formally founded the Bosnia & Herzegovina Culture Center (BHCC) to preserve our faith, language, and traditions for future generations.",
+        aboutP2: "In 2011, through the generosity of our members, BHCC purchased its own permanent complex at 312 Fisher Road—housing our prayer hall, community gathering space, classrooms, and offices. BHCC is a registered 501(c)(3) nonprofit and an active member of the Islamic Community of Bosniaks in North America (IZBSA).",
+        statFounded: "Džemat Founded", statFacility: "Fisher Rd Complex",
+        statNonprofit: "Tax-Exempt Charity", statIzb: "Member Community",
+        donateKicker: "Support BHCC", donateTitle: "Membership & Tax-Deductible Donations",
+        donateDesc: "Your annual membership dues, sadaqah, and facility contributions sustain daily operations, Mekteb education, and community programs. All contributions are tax-deductible under 501(c)(3).",
+        donateOnlineBtn: "Donate Online", mailCheckLabel: "Check / By Mail",
+        contactKicker: "Visit & Connect", contactTitle: "Contact BHCC",
+        addressLabel: "Address", directionsLink: "Get Directions on Google Maps →",
+        boardEmailLabel: "Board Email", emailUsBtn: "Email the Board",
+      },
+      bs: {
+        navPrograms: "Namazi i Mekteb", navEvents: "Događaji", navAbout: "O Nama",
+        navSupport: "Donacije", navContact: "Kontakt", navIftar: "Kalendar Iftara",
+        heroBadge: "Osnovano 2004 • 501(c)(3)",
+        heroTitle: "Bosanskohercegovački Kulturni Centar Rochester",
+        heroSubtitle: "Duhovni, obrazovni i kulturni dom bošnjačke zajednice i prijatelja na širem području Rochestera.",
+        heroCtaVisit: "Lokacija i Kontakt",
+        cardPrayerTitle: "Džuma i Namazi",
+        cardPrayerDesc: "Sedmična džuma-namaz, bajramska okupljanja i teravih-namaz tokom Ramazana u našoj džamiji na Fisher Roadu.",
+        jumaahLabel: "Džuma-namaz", dailyLabel: "Lokacija",
+        cardMektebTitle: "BHCC Mekteb",
+        cardMektebDesc: "Vikend mektebska nastava, učenje Kur'ana i očuvanje bosanskog jezika i tradicije za djecu i omladinu.",
+        scheduleLabel: "Nastava",
+        cardMektebNote: "Javite se za termine upisa, grupe i informacije za roditelje.",
+        cardRamazanTitle: "Ramazan i Iftari",
+        cardRamazanDesc: "Pregledajte slobodne termine za vikend iftare, vaktiju (Akšam i Jaciju) i posebne događaje za Ramazan 2027.",
+        cardRamazanBtn: "Otvori Kalendar Iftara",
+        eventsKicker: "Najave i Obavijesti", eventsTitle: "Predstojeći Događaji",
+        aboutKicker: "Naš Džemat",
+        aboutTitle: "Vjera, Tradicija i Zajedništvo od 2004. Godine",
+        aboutP1: "Bošnjačke porodice iz svih krajeva Bosne i Hercegovine počele su se doseljavati u Rochester tokom devedesetih godina. U junu 2004. godine osnovan je Bosanskohercegovački Kulturni Centar (BHCC) s ciljem očuvanja vjere, jezika i kulture za buduće generacije.",
+        aboutP2: "Zahvaljujući nesebičnoj podršci naših džematlija, 2011. godine kupljen je vlastiti kompleks na adresi 312 Fisher Road sa džamijom, salom za druženja, učionicama i kancelarijama. BHCC je registrovana 501(c)(3) neprofitna organizacija i članica Islamske zajednice Bošnjaka Sjeverne Amerike (IZBSA).",
+        statFounded: "Osnovan Džemat", statFacility: "Vlastiti Kompleks",
+        statNonprofit: "Neprofitna Org.", statIzb: "Članica IZBSA",
+        donateKicker: "Podrška Džematu", donateTitle: "Članarina i Donacije",
+        donateDesc: "Vaša godišnja članarina, sadaka i prilozi omogućavaju redovan rad džamije, mektebsku nastavu i zajedničke aktivnosti. Sve donacije su porezno odbitne (501(c)(3)).",
+        donateOnlineBtn: "Doniraj Online", mailCheckLabel: "Čekom / Poštom",
+        contactKicker: "Posjetite Nas", contactTitle: "Kontaktirajte BHCC",
+        addressLabel: "Adresa", directionsLink: "Upute na Google Maps →",
+        boardEmailLabel: "Email the board", emailUsBtn: "Pišite Odboru",
+      },
+    };
+
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const DAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const DAYS_BS = ["Ned", "Pon", "Uto", "Sri", "Čet", "Pet", "Sub"];
+
+    let currentLang = "en";
+    let liveState = { settings: { ...DEFAULT_SETTINGS }, events: [] };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    function safeUrl(url, fallback = "#") {
+      const s = String(url || "").trim();
+      if (/^https?:\/\//i.test(s)) return s;
+      return fallback;
+    }
+
+    function formatEventDate(iso) {
+      if (!iso || iso.length !== 10) return iso || "";
+      const [y, m, d] = iso.split("-").map(Number);
+      if (!y || !m || !d) return iso;
+      const dt = new Date(y, m - 1, d);
+      const dow = currentLang === "bs" ? DAYS_BS[dt.getDay()] : DAYS_EN[dt.getDay()];
+      return `${dow}, ${MONTHS[dt.getMonth()]} ${dt.getDate()}, ${y}`;
+    }
+
+    function renderSite() {
+      const s = { ...DEFAULT_SETTINGS, ...(liveState.settings || {}) };
+      const dict = i18n[currentLang];
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.getElementById("lang-label").textContent = currentLang === "en" ? "BS / EN" : "EN / BS";
+      document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+      // Announcement bar
+      const bar = document.getElementById("announcement-bar");
+      if (s.announcement_show) {
+        bar.classList.remove("hidden");
+        document.getElementById("announcement-text").textContent =
+          currentLang === "bs" ? s.announcement_text_bs : s.announcement_text_en;
+        const link = document.getElementById("announcement-link");
+        link.textContent = currentLang === "bs" ? s.announcement_link_label_bs : s.announcement_link_label_en;
+        link.href = safeUrl(s.announcement_link_url, "#");
+      } else {
+        bar.classList.add("hidden");
+      }
+
+      // Hero CTA & Iftar buttons
+      document.getElementById("hero-cta-text").textContent =
+        currentLang === "bs" ? s.hero_cta_bs : s.hero_cta_en;
+
+      const iftarHref = safeUrl(s.iftar_calendar_url, "https://iftar.bhccroc.org");
+      ["nav-iftar-btn", "hero-iftar-btn", "card-iftar-btn", "footer-iftar-link"].forEach((id) => {
+        document.getElementById(id).href = iftarHref;
+      });
+
+      // Cards & Contacts
+      document.getElementById("cfg-jumaah-time").textContent = s.jumaah_time;
+      document.getElementById("cfg-prayer-note").textContent =
+        currentLang === "bs" ? s.prayer_note_bs : s.prayer_note_en;
+      document.getElementById("cfg-mekteb-schedule").textContent = s.mekteb_schedule;
+
+      const mektebEl = document.getElementById("cfg-mekteb-email");
+      mektebEl.textContent = s.mekteb_email;
+      mektebEl.href = "mailto:" + s.mekteb_email;
+
+      const boardEl = document.getElementById("cfg-board-email");
+      boardEl.textContent = s.board_email;
+      boardEl.href = "mailto:" + s.board_email;
+      document.getElementById("btn-contact-email").href = "mailto:" + s.board_email;
+
+      document.getElementById("cfg-ein").textContent = s.ein_text;
+
+      // Optional buttons (auto-show when populated in Google Sheets, hide when blank)
+      const dBtn = document.getElementById("btn-donate-online");
+      if (s.donate_online_url) {
+        dBtn.href = safeUrl(s.donate_online_url);
+        dBtn.classList.remove("hidden");
+      } else {
+        dBtn.classList.add("hidden");
+      }
+
+      const zBox = document.getElementById("box-zelle");
+      if (s.zelle_info) {
+        document.getElementById("cfg-zelle-val").textContent = s.zelle_info;
+        zBox.classList.remove("hidden");
+      } else {
+        zBox.classList.add("hidden");
+      }
+
+      const fbBtn = document.getElementById("btn-facebook");
+      if (s.facebook_url) {
+        fbBtn.href = safeUrl(s.facebook_url);
+        fbBtn.classList.remove("hidden");
+      } else {
+        fbBtn.classList.add("hidden");
+      }
+
+      // Upcoming Events section
+      const eventsSec = document.getElementById("events");
+      const navEvLink = document.getElementById("nav-events-link");
+      const eventsGrid = document.getElementById("events-grid");
+      const events = liveState.events || [];
+
+      if (events.length) {
+        eventsSec.classList.remove("hidden");
+        navEvLink.classList.remove("hidden");
+        eventsGrid.innerHTML = events.map((ev) => {
+          const title = currentLang === "bs" ? ev.titleBs : ev.titleEn;
+          const details = currentLang === "bs" ? ev.detailsBs : ev.detailsEn;
+          return `
+            <div class="bg-emeraldCard/90 gold-border-glow rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-xs mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/30 text-gold-light font-bold">${escapeHtml(formatEventDate(ev.date))}</span>
+                  ${ev.time ? `<span class="text-sky-300 font-bold">${escapeHtml(ev.time)}</span>` : ""}
+                </div>
+                <h3 class="font-display text-2xl font-bold text-ivory leading-snug">${escapeHtml(title)}</h3>
+                ${details ? `<p class="text-xs sm:text-sm text-ivory/75 mt-2 leading-relaxed">${escapeHtml(details)}</p>` : ""}
+              </div>
+            </div>`;
+        }).join("");
+      } else {
+        eventsSec.classList.add("hidden");
+        navEvLink.classList.add("hidden");
+      }
+    }
+
+    async function syncFromGoogleSheets() {
+      if (!CMS_API_URL.startsWith("https://script.google.com/")) return;
+      try {
+        const res = await fetch(`${CMS_API_URL}?t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        if (data.ok) {
+          liveState = {
+            settings: { ...DEFAULT_SETTINGS, ...(data.settings || {}) },
+            events: Array.isArray(data.events) ? data.events : [],
+          };
+          try {
+            localStorage.setItem("bhcc_cms_cache_v1", JSON.stringify(liveState));
+          } catch (e) {}
+          renderSite();
+        }
+      } catch (err) {
+        console.warn("CMS sync skipped, using cached/default content:", err);
+      }
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "bs" : "en";
+      renderSite();
+    }
+
+    function copyZelle() {
+      const zelle = liveState.settings?.zelle_info;
+      if (!zelle) return;
+      navigator.clipboard?.writeText(zelle);
+      const toast = document.getElementById("toast");
+      toast.textContent = "Zelle copied: " + zelle;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 3000);
+    }
+
+    // Boot: render instant cache first, then hydrate live from Google Sheets
+    (function init() {
+      try {
+        const cached = JSON.parse(localStorage.getItem("bhcc_cms_cache_v1") || "null");
+        if (cached && cached.settings) liveState = cached;
+      } catch (e) {}
+      renderSite();
+      syncFromGoogleSheets();
+    })();
+  </script>
+</body>
+</html>
